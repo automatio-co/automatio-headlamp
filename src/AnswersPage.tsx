@@ -62,7 +62,7 @@ function Details({ task }: { task: Task }) {
         <Box sx={ANSWER_STYLE}>
           <Answer text={task.answer ?? ''} />
           <Typography variant="body2" color="text.secondary">
-            Written by an AI: check what matters. {task.credits} credits.
+            Written by an LLM: check what matters. {task.credits} credits.
           </Typography>
         </Box>
       ) : (

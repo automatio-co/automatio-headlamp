@@ -1,6 +1,8 @@
 # Automatio for Headlamp
 
-Ask an AI agent why a pod, a node or another resource has a problem, from its page in [Headlamp](https://headlamp.dev). The agent at [automatio.ai](https://automatio.ai) searches documentation, release notes and issue trackers and answers with links to the sources.
+Ask an AI agent why a pod, a node or another resource has a problem, from its page in [Headlamp](https://headlamp.dev). The agent runs on a large language model (LLM) at [automatio.ai](https://automatio.ai): what you send is processed by that LLM, and its answer can be wrong. The plugin itself connects to no LLM provider and needs no model key, only an API key of automatio.ai.
+
+The agent searches documentation, release notes and issue trackers and answers with links to the sources.
 
 For example:
 
@@ -10,7 +12,7 @@ For example:
 
 ![An answer about a pod that restarts again and again](https://raw.githubusercontent.com/automatio-co/automatio-headlamp/main/docs/answer.png)
 
-The plugin reads the object and its events and changes nothing in the cluster, and the agent cannot reach the cluster. There is no model to set up. For a chat that works with your own model there is Headlamp's [AI Assistant](https://github.com/headlamp-k8s/plugins/tree/main/ai-assistant).
+The plugin reads the object and its events and changes nothing in the cluster, and the agent cannot reach the cluster. For a chat that works with an LLM of your own choice there is Headlamp's [AI Assistant](https://github.com/headlamp-k8s/plugins/tree/main/ai-assistant).
 
 ## Set up
 
@@ -42,7 +44,7 @@ You need an account at automatio.ai. It is free to start: 1,000 credits, no card
 - Pictures in an answer become links, so showing it loads nothing.
 - The plugin itself collects no usage data. Privacy policy of the service: https://automatio.ai/privacy
 
-The answers are written by an AI. Check a command before you run it.
+The answers are written by an LLM. Check a command before you run it.
 
 ## When something goes wrong
 

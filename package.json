@@ -1,7 +1,7 @@
 {
   "name": "automatio",
   "version": "1.0.0",
-  "description": "Ask a web research agent why a pod, node or other resource has a problem.",
+  "description": "Ask an AI agent (an LLM at automatio.ai) why a pod, node or other resource has a problem.",
   "author": "Automatio (https://automatio.ai)",
   "license": "MIT",
   "homepage": "https://automatio.ai",

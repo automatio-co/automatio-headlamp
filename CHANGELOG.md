@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- The texts say that an LLM at automatio.ai answers.
+
 ## 1.0.0 (2027-01-01)
 
 First version.
