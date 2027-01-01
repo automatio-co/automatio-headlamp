@@ -1,0 +1,58 @@
+version: 1.0.0
+name: automatio
+displayName: Automatio
+createdAt: "2027-01-01T02:00:00Z"
+category: ai-machine-learning
+description: Ask an AI agent why a pod, a node or another resource has a problem. It searches documentation, release notes and issue trackers and links the sources.
+logoURL: https://raw.githubusercontent.com/automatio-co/cli/main/ci/plugin/automatio.svg
+license: MIT
+homeURL: https://automatio.ai
+keywords:
+  - headlamp
+  - headlamp-plugin
+  - kubernetes
+  - ai
+  - troubleshooting
+  - web-research
+links:
+  - name: Automatio
+    url: https://automatio.ai
+  - name: Source
+    url: https://github.com/automatio-co/automatio-headlamp
+  - name: Privacy policy
+    url: https://automatio.ai/privacy
+  - name: Support
+    url: https://github.com/automatio-co/automatio-headlamp/issues
+changes:
+  - kind: added
+    description: First version
+maintainers:
+  - name: Automatio
+    email: support@automatio.ai
+provider:
+  name: Automatio
+screenshots:
+  - title: An answer about a pod that restarts again and again
+    url: https://raw.githubusercontent.com/automatio-co/automatio-headlamp/main/docs/answer.png
+  - title: The question and everything that is sent with it
+    url: https://raw.githubusercontent.com/automatio-co/automatio-headlamp/main/docs/question.png
+install: |
+  Desktop app: open Plugin Catalog, switch off "Only official plugins" in the filters, search for Automatio and press Install.
+
+  In a cluster, with the Helm chart of Headlamp:
+
+  ```yaml
+  pluginsManager:
+    enabled: true
+    config:
+      plugins:
+        - name: automatio
+          source: https://artifacthub.io/packages/headlamp/automatio-headlamp/automatio
+  ```
+
+  Then make an API key at https://automatio.ai/integrations?tab=api-keys with "Agent runs" ticked, and enter it in Settings, Plugins, automatio.
+annotations:
+  headlamp/plugin/archive-url: https://github.com/automatio-co/automatio-headlamp/releases/download/v1.0.0/automatio-1.0.0.tar.gz
+  headlamp/plugin/archive-checksum: sha256:1c62ecc350ac62c4e1a1f40ebefa48fa0a98e17e90acc97649a56f1fac40ed04
+  headlamp/plugin/version-compat: ">=0.47.0"
+  headlamp/plugin/distro-compat: in-cluster,web,app

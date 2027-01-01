@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      HEADLAMP_VERSION: 0.47.0
+      KUBERNETES_VERSION: 1.38.0
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run tsc
+      - run: npm test
+      - run: npm run build
+      - run: npm run package
+      - name: Get Headlamp and Kubernetes
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL "https://github.com/kubernetes-sigs/headlamp/releases/download/v$HEADLAMP_VERSION/Headlamp-$HEADLAMP_VERSION-linux-x64.tar.gz" | tar xz
+          curl -fsSL "https://github.com/kubernetes-sigs/controller-tools/releases/download/envtest-v$KUBERNETES_VERSION/envtest-v$KUBERNETES_VERSION-linux-amd64.tar.gz" | tar xz
+      - name: Use the plugin in Headlamp
+        run: node e2e/run.mjs
+        env:
+          HEADLAMP: ${{ runner.temp }}/Headlamp-${{ env.HEADLAMP_VERSION }}-linux-x64/resources
+          ENVTEST: ${{ runner.temp }}/controller-tools/envtest
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: screens
+          path: build/e2e
