@@ -37,7 +37,7 @@ screenshots:
   - title: The question and everything that is sent with it
     url: https://raw.githubusercontent.com/automatio-co/automatio-headlamp/main/docs/question.png
 install: |
-  Desktop app: open Plugin Catalog, switch off "Only official plugins" in the filters, search for Automatio and press Install.
+  Desktop app: open Plugin Catalog, search for Automatio and press Install. If it does not appear, switch off "Only official plugins" in the filters.
 
   In a cluster, with the Helm chart of Headlamp:
 

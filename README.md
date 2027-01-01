@@ -15,7 +15,7 @@ The plugin reads the object and its events and changes nothing in the cluster, a
 ## Set up
 
 1. Install the plugin:
-   - **Desktop app:** open Plugin Catalog, switch off "Only official plugins" in the filters, search for Automatio and press Install.
+   - **Desktop app:** open Plugin Catalog, search for Automatio and press Install. If it does not appear, switch off "Only official plugins" in the filters.
    - **In a cluster:** add `https://artifacthub.io/packages/headlamp/automatio-headlamp/automatio` as a source to [`pluginsManager`](https://github.com/kubernetes-sigs/headlamp/tree/main/charts/headlamp#pluginsmanager-configuration) of the Helm chart, or unpack the file from the [releases](https://github.com/automatio-co/automatio-headlamp/releases) in the plugins folder.
 2. Make an API key at [automatio.ai, Integrations, API Keys](https://automatio.ai/integrations?tab=api-keys) and tick "Agent runs". "Max credits per job" limits what one question can spend.
 3. In Headlamp open Settings, Plugins, automatio and enter the key. Everybody who uses Headlamp enters their own.
