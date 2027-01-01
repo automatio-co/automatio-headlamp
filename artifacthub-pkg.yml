@@ -53,6 +53,6 @@ install: |
   Then make an API key at https://automatio.ai/integrations?tab=api-keys with "Agent runs" ticked, and enter it in Settings, Plugins, automatio.
 annotations:
   headlamp/plugin/archive-url: https://github.com/automatio-co/automatio-headlamp/releases/download/v1.0.0/automatio-1.0.0.tar.gz
-  headlamp/plugin/archive-checksum: sha256:1c62ecc350ac62c4e1a1f40ebefa48fa0a98e17e90acc97649a56f1fac40ed04
+  headlamp/plugin/archive-checksum: sha256:47e0c8bde013a5e5559109edfbcbb571be4c70c56e2cfbe02b1265d07d280dca
   headlamp/plugin/version-compat: ">=0.47.0"
   headlamp/plugin/distro-compat: in-cluster,web,app
